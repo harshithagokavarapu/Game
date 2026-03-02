@@ -1,111 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rock Paper Scissors</title>
+    <meta charset="UTF-8">
+    <title>Catch The Box Game</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+            overflow: hidden;
+        }
 
-<style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #4e73df, #1cc88a);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-}
+        .game-container {
+            text-align: center;
+        }
 
-.game-container {
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    text-align: center;
-    width: 350px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-}
+        h1 {
+            margin-bottom: 10px;
+        }
 
-h1 {
-    margin-bottom: 10px;
-}
+        #score {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
 
-.buttons button {
-    margin: 10px;
-    padding: 12px 20px;
-    font-size: 16px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    background: #4e73df;
-    color: white;
-    transition: 0.3s;
-}
+        #game-area {
+            width: 400px;
+            height: 400px;
+            background-color: rgba(255,255,255,0.1);
+            border: 2px solid white;
+            position: relative;
+            margin: auto;
+            overflow: hidden;
+        }
 
-.buttons button:hover {
-    background: #2e59d9;
-}
+        #box {
+            width: 50px;
+            height: 50px;
+            background-color: #ff4757;
+            position: absolute;
+            cursor: pointer;
+            border-radius: 8px;
+        }
 
-.result {
-    margin-top: 20px;
-    font-size: 18px;
-    font-weight: bold;
-}
+        button {
+            margin-top: 15px;
+            padding: 8px 15px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #00c853;
+            color: white;
+        }
 
-.score {
-    margin-top: 15px;
-}
-</style>
+        button:hover {
+            background-color: #009624;
+        }
+    </style>
 </head>
-
 <body>
 
 <div class="game-container">
-    <h1>🎮 Rock Paper Scissors</h1>
-
-    <div class="buttons">
-        <button onclick="playGame('Rock')">🪨 Rock</button>
-        <button onclick="playGame('Paper')">📄 Paper</button>
-        <button onclick="playGame('Scissors')">✂️ Scissors</button>
+    <h1>Catch The Box 🎯</h1>
+    <div id="score">Score: 0</div>
+    <div id="game-area">
+        <div id="box"></div>
     </div>
-
-    <div class="result" id="result"></div>
-
-    <div class="score">
-        Player: <span id="playerScore">0</span> |
-        Computer: <span id="computerScore">0</span>
-    </div>
+    <button onclick="startGame()">Start Game</button>
 </div>
 
 <script>
-let playerScore = 0;
-let computerScore = 0;
+    const box = document.getElementById("box");
+    const scoreDisplay = document.getElementById("score");
+    const gameArea = document.getElementById("game-area");
 
-function playGame(playerChoice) {
-    const choices = ["Rock", "Paper", "Scissors"];
-    const computerChoice = choices[Math.floor(Math.random() * 3)];
-    let resultText = "";
+    let score = 0;
+    let gameInterval;
 
-    if (playerChoice === computerChoice) {
-        resultText = "It's a Draw! 🤝";
-    } else if (
-        (playerChoice === "Rock" && computerChoice === "Scissors") ||
-        (playerChoice === "Paper" && computerChoice === "Rock") ||
-        (playerChoice === "Scissors" && computerChoice === "Paper")
-    ) {
-        resultText = "You Win! 🎉";
-        playerScore++;
-    } else {
-        resultText = "Computer Wins! 😢";
-        computerScore++;
+    function moveBox() {
+        const maxX = gameArea.clientWidth - box.clientWidth;
+        const maxY = gameArea.clientHeight - box.clientHeight;
+
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
+
+        box.style.left = randomX + "px";
+        box.style.top = randomY + "px";
     }
 
-    document.getElementById("result").innerHTML =
-        "You chose " + playerChoice + "<br>Computer chose " + computerChoice +
-        "<br><br>" + resultText;
+    box.addEventListener("click", function() {
+        score++;
+        scoreDisplay.textContent = "Score: " + score;
+        moveBox();
+    });
 
-    document.getElementById("playerScore").textContent = playerScore;
-    document.getElementById("computerScore").textContent = computerScore;
-}
+    function startGame() {
+        score = 0;
+        scoreDisplay.textContent = "Score: 0";
+        moveBox();
+
+        clearInterval(gameInterval);
+        gameInterval = setInterval(moveBox, 1000);
+    }
 </script>
 
 </body>
